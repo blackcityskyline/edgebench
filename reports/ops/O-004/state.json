@@ -1,12 +1,19 @@
 {
-  "current": "cost0",
+  "current": "cost1",
   "started": "2026-11-29T20:07:10+00:00",
   "state": "running",
   "steps": {
     "cost0": {
       "at": "2026-11-29T20:17:19+00:00",
+      "git": "pushed",
       "returncode": 0,
       "seconds": 481.5,
+      "status": "ok"
+    },
+    "cost1": {
+      "at": "2026-11-29T20:25:05+00:00",
+      "returncode": 0,
+      "seconds": 463.3,
       "status": "ok"
     },
     "data_info": {
@@ -34,5 +41,5 @@
       "status": "ok"
     }
   },
-  "updated": "2026-11-29T20:17:19+00:00"
+  "updated": "2026-11-29T20:25:05+00:00"
 }
