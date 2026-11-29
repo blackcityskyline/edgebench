@@ -76,3 +76,16 @@ TONUSDT: binance/TONUSDT (dev): events 4082, candidates 1863, trades 1863
 report: <repo>/runs/9bd6c276607b934b/report.md
 tables: <repo>/data/runs/9bd6c276607b934b
 --- exit 0, 418.5s
+
+=== opt0 [2026-11-29T20:38:05+00:00] $ /home/black/dev/me/edgebench/.venv/bin/python3 -m edgebench.cli run --strategy strategy_v1_optimistic --instruments EURUSD,GBPUSD,XAUUSD,US100,BTCUSDT,ETHUSDT,SOLUSDT,TONUSDT --cost-mult 0
+EURUSD: dukascopy/eurusd (dev): events 6435, candidates 4420, trades 4414
+GBPUSD: dukascopy/gbpusd (dev): events 6502, candidates 5261, trades 5243
+XAUUSD: dukascopy/xauusd (dev): events 5536, candidates 5063, trades 5060
+US100: dukascopy/usatechidxusd (dev): events 5062, candidates 4584, trades 4582
+BTCUSDT: binance/BTCUSDT (dev): events 9718, candidates 8326, trades 8326
+ETHUSDT: binance/ETHUSDT (dev): events 9836, candidates 8927, trades 8927
+SOLUSDT: binance/SOLUSDT (dev): events 9321, candidates 8196, trades 8196
+TONUSDT: binance/TONUSDT (dev): events 4082, candidates 1863, trades 1863
+report: <repo>/runs/629aa447ba8a7ef5/report.md
+tables: <repo>/data/runs/629aa447ba8a7ef5
+--- exit 0, 357.3s
