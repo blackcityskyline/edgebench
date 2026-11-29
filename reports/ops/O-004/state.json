@@ -1,0 +1,38 @@
+{
+  "current": "cost0",
+  "started": "2026-11-29T20:07:10+00:00",
+  "state": "running",
+  "steps": {
+    "cost0": {
+      "at": "2026-11-29T20:17:19+00:00",
+      "returncode": 0,
+      "seconds": 481.5,
+      "status": "ok"
+    },
+    "data_info": {
+      "at": "2026-11-29T20:08:41+00:00",
+      "returncode": 0,
+      "seconds": 1.1,
+      "status": "ok"
+    },
+    "data_verify": {
+      "at": "2026-11-29T20:08:39+00:00",
+      "returncode": 0,
+      "seconds": 10.0,
+      "status": "ok"
+    },
+    "gates": {
+      "at": "2026-11-29T20:08:29+00:00",
+      "returncode": 0,
+      "seconds": 79.4,
+      "status": "ok"
+    },
+    "spreads": {
+      "at": "2026-11-29T20:08:46+00:00",
+      "returncode": 0,
+      "seconds": 5.3,
+      "status": "ok"
+    }
+  },
+  "updated": "2026-11-29T20:17:19+00:00"
+}

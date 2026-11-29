@@ -1,0 +1,52 @@
+
+=== gates [2026-11-29T20:08:29+00:00] $ /home/black/dev/me/edgebench/.venv/bin/python3 -m edgebench.cli gates --quick
+PASS  G1 lint and format
+SKIP  G2  (not part of --quick)
+PASS  G3 unit tests
+SKIP  G4  (not part of --quick)
+SKIP  G5  (not part of --quick)
+PASS  G6 config schema  (2 strategy file(s))
+SKIP  G7 protected paths  (not a worker branch (agent/*))
+PASS  G8 repo hygiene
+gates: ok (SKIP is not PASS)
+--- exit 0, 79.4s
+
+=== data_verify [2026-11-29T20:08:39+00:00] $ /home/black/dev/me/edgebench/.venv/bin/python3 -m edgebench.cli data verify
+store verified
+--- exit 0, 10.0s
+
+=== data_info [2026-11-29T20:08:41+00:00] $ /home/black/dev/me/edgebench/.venv/bin/python3 -m edgebench.cli data info
+binance/BTCUSDT: 2103760 rows, 2022-11-01T00:00:00+00:00 .. 2026-10-31T23:59:00+00:00, side ['trade'], no ask
+binance/ETHUSDT: 2103760 rows, 2022-11-01T00:00:00+00:00 .. 2026-10-31T23:59:00+00:00, side ['trade'], no ask
+binance/SOLUSDT: 2103759 rows, 2022-11-01T00:00:00+00:00 .. 2026-10-31T23:59:00+00:00, side ['trade'], no ask
+binance/TONUSDT: 994620 rows, 2024-08-08T10:00:00+00:00 .. 2026-06-30T02:59:00+00:00, side ['trade'], no ask
+dukascopy/eurusd: 1488580 rows, 2022-11-01T00:00:00+00:00 .. 2026-10-30T20:59:00+00:00, side ['bid'], ask
+dukascopy/gbpusd: 1480754 rows, 2022-11-01T00:00:00+00:00 .. 2026-10-30T20:59:00+00:00, side ['bid'], ask
+dukascopy/usatechidxusd: 1359658 rows, 2022-11-01T00:00:00+00:00 .. 2026-10-30T20:14:00+00:00, side ['bid'], ask
+dukascopy/xauusd: 1405404 rows, 2022-11-01T00:00:00+00:00 .. 2026-10-30T20:59:00+00:00, side ['bid'], ask
+data_version 3ce03b0a9dd32ebf
+--- exit 0, 1.1s
+
+=== spreads [2026-11-29T20:08:46+00:00] $ /home/black/dev/me/edgebench/.venv/bin/python3 -m edgebench.cli data spreads
+dukascopy/eurusd: n=1488580 median=3e-05 p25=2e-05 p75=5e-05 p95=9e-05
+  median by UTC hour: 00:3e-05 01:3e-05 02:3e-05 03:3e-05 04:3e-05 05:3e-05 06:3e-05 07:3e-05 08:3e-05 09:3e-05 10:3e-05 11:3e-05 12:3e-05 13:3e-05 14:3e-05 15:3e-05 16:3e-05 17:3e-05 18:3e-05 19:3e-05 20:3e-05 21:0.00014 22:7e-05 23:4e-05
+dukascopy/gbpusd: n=1470818 median=8e-05 p25=7e-05 p75=0.0001 p95=0.00019
+  median by UTC hour: 00:9e-05 01:9e-05 02:9e-05 03:9e-05 04:9e-05 05:9e-05 06:8e-05 07:8e-05 08:8e-05 09:8e-05 10:7e-05 11:7e-05 12:8e-05 13:8e-05 14:8e-05 15:8e-05 16:8e-05 17:8e-05 18:8e-05 19:8e-05 20:9e-05 21:0.00034 22:0.00015 23:0.0001
+dukascopy/usatechidxusd: n=1358330 median=3.012 p25=1.249 p75=3.46 p95=3.527
+  median by UTC hour: 00:3.422 01:3.422 02:3.422 03:3.422 04:3.422 05:3.422 06:3.422 07:3.422 08:3.418 09:3.422 10:3.422 11:3.422 12:3.422 13:1.549 14:1.432 15:1.415 16:1.416 17:1.416 18:1.416 19:1.416 20:1.428 21:1.432 22:3.417 23:3.426
+dukascopy/xauusd: n=1395790 median=0.437 p25=0.341 p75=0.6 p95=0.83
+  median by UTC hour: 00:0.447 01:0.44 02:0.44 03:0.44 04:0.44 05:0.44 06:0.43 07:0.42 08:0.414 09:0.42 10:0.42 11:0.42 12:0.427 13:0.43 14:0.428 15:0.42 16:0.42 17:0.42 18:0.417 19:0.405 20:0.437 21:0.447 22:0.551 23:0.517
+--- exit 0, 5.3s
+
+=== cost0 [2026-11-29T20:17:19+00:00] $ /home/black/dev/me/edgebench/.venv/bin/python3 -m edgebench.cli run --strategy strategy_v1 --instruments EURUSD,GBPUSD,XAUUSD,US100,BTCUSDT,ETHUSDT,SOLUSDT,TONUSDT --cost-mult 0
+EURUSD: dukascopy/eurusd (dev): events 6435, candidates 4420, trades 4414
+GBPUSD: dukascopy/gbpusd (dev): events 6502, candidates 5261, trades 5243
+XAUUSD: dukascopy/xauusd (dev): events 5536, candidates 5063, trades 5060
+US100: dukascopy/usatechidxusd (dev): events 5062, candidates 4584, trades 4582
+BTCUSDT: binance/BTCUSDT (dev): events 9718, candidates 8326, trades 8326
+ETHUSDT: binance/ETHUSDT (dev): events 9836, candidates 8927, trades 8927
+SOLUSDT: binance/SOLUSDT (dev): events 9321, candidates 8196, trades 8196
+TONUSDT: binance/TONUSDT (dev): events 4082, candidates 1863, trades 1863
+report: <repo>/runs/8313ce643714a42f/report.md
+tables: <repo>/data/runs/8313ce643714a42f
+--- exit 0, 481.5s
