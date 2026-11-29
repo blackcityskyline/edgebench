@@ -1,7 +1,6 @@
 {
-  "current": "opt1",
   "started": "2026-11-29T20:07:10+00:00",
-  "state": "running",
+  "state": "done",
   "steps": {
     "cost0": {
       "at": "2026-11-29T20:17:19+00:00",
@@ -51,6 +50,7 @@
     },
     "opt1": {
       "at": "2026-11-29T20:44:05+00:00",
+      "git": "pushed",
       "returncode": 0,
       "seconds": 357.9,
       "status": "ok"
@@ -62,5 +62,5 @@
       "status": "ok"
     }
   },
-  "updated": "2026-11-29T20:44:05+00:00"
+  "updated": "2026-11-29T20:44:08+00:00"
 }
