@@ -93,8 +93,10 @@ def _baseline_rows(df: pd.DataFrame, ks: list[float], seed: int) -> list[list[st
     return rows
 
 
-BE_PAIRS = ((1.0, 3.0), (1.0, 5.0), (1.0, 10.0), (2.0, 5.0), (2.0, 10.0), (2.0, 15.0))
-BE_HEADLINE = (1.0, 5.0)
+BE_PAIRS = (
+    (3.0, 5.0), (3.0, 10.0), (3.0, 15.0), (2.0, 5.0), (2.0, 10.0), (1.0, 5.0), (1.0, 10.0),
+)  # fmt: skip
+BE_HEADLINE = (3.0, 10.0)  # the owner's rule: stop to break-even after 3R
 BE_HEADER = [
     "cell", "n", "armed", "BE exits", "killed winners", "saved losers", "open",
     "E[R] no BE", "E[R] with BE", "BE minus no BE",

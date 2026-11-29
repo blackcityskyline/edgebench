@@ -54,5 +54,5 @@ context with zones) are with the owner.
 The owner moves the stop to break-even in some trades. Implemented as a study, not a policy: the
 simulation records, for triggers at 1R and 2R, the first bar after arming that trades back to the
 entry fill, and classifies each break-even exit by what the original path met next (target: break-even
-cost the win; original stop: break-even saved the loss). Open question for the owner: where the
-break-even trigger sits in practice (a fixed R, a structural level, or after the first reaction).
+cost the win; original stop: break-even saved the loss). The owner's rule: after 3R of profit the stop goes to break-even (3R is the headline pair
+in the report; 1R and 2R are shown for comparison).

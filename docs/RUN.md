@@ -63,7 +63,7 @@ Task O-004 (`edgebench ops controls`) runs both. The cost study also lists E[R] 
 
 ## Break-even statistics
 
-Every run also simulates a break-even stop (`exits.be_triggers_r`, default 1R and 2R): once a trade has
+Every run also simulates a break-even stop (`exits.be_triggers_r`, default 1R, 2R and 3R; the owner's rule is 3R): once a trade has
 reached the trigger, the stop sits at the entry fill from the next bar on. The original path keeps
 running, so each break-even exit is classified by what the original stop and target did next. The
 report section "Break-even" shows, per trigger and per instrument: how many trades arm the break-even,

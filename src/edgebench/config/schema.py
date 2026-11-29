@@ -140,7 +140,7 @@ class ExitsConfig(_Base):
         2.0, gt=0, description="Fixed-R target of the reference exit stored on every trade"
     )
     be_triggers_r: list[float] = Field(
-        default_factory=lambda: [1.0, 2.0],
+        default_factory=lambda: [1.0, 2.0, 3.0],
         description="Break-even stop studies: trigger rungs (each must be on the ladder)",
     )
     ambiguity: Literal["stop_first", "target_first"] = Field(
