@@ -1,5 +1,5 @@
 {
-  "current": "opt0",
+  "current": "opt1",
   "started": "2026-11-29T20:07:10+00:00",
   "state": "running",
   "steps": {
@@ -44,8 +44,15 @@
     },
     "opt0": {
       "at": "2026-11-29T20:38:05+00:00",
+      "git": "pushed",
       "returncode": 0,
       "seconds": 357.3,
+      "status": "ok"
+    },
+    "opt1": {
+      "at": "2026-11-29T20:44:05+00:00",
+      "returncode": 0,
+      "seconds": 357.9,
       "status": "ok"
     },
     "spreads": {
@@ -55,5 +62,5 @@
       "status": "ok"
     }
   },
-  "updated": "2026-11-29T20:38:05+00:00"
+  "updated": "2026-11-29T20:44:05+00:00"
 }
