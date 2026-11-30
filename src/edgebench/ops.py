@@ -521,7 +521,10 @@ EXAMPLE = {
 }  # fmt: skip
 
 
-def example_steps(repo: Path) -> list[Step]:
+def example_steps(repo: Path, wide: bool = False) -> list[Step]:
+    day = EXAMPLE["start"][:10]
+    start, end = (f"{day}T10:00", f"{day}T18:00") if wide else (EXAMPLE["start"], EXAMPLE["end"])
+
     def run_sol(ctx: Ctx) -> list[str] | None:
         return ctx.cli(
             "run", "--strategy", "strategy_v1", "--instruments", EXAMPLE["instrument"],
@@ -537,7 +540,7 @@ def example_steps(repo: Path) -> list[Step]:
             return [ctx.python, "-c", "raise SystemExit('no run id from run_sol')"]
         return ctx.cli(
             "inspect", "--run", rid, "--instrument", EXAMPLE["instrument"],
-            "--from", EXAMPLE["start"], "--to", EXAMPLE["end"],
+            "--from", start, "--to", end,
             "--entry", EXAMPLE["entry"], "--stop", EXAMPLE["stop"], "--target", EXAMPLE["target"],
             "--entry-time", EXAMPLE["entry_time"], "--out", str(ctx.out_dir / "inspect.md"),
         )  # fmt: skip
@@ -548,20 +551,18 @@ def example_steps(repo: Path) -> list[Step]:
             return [ctx.python, "-c", "raise SystemExit('no run id from run_sol')"]
         return ctx.cli(
             "chart", "--run", rid, "--instrument", EXAMPLE["instrument"],
-            "--from", EXAMPLE["start"], "--to", EXAMPLE["end"], "--sample", "12",
+            "--from", start, "--to", end, "--sample", "12",
             "--out", str(ctx.out_dir / "charts"),
         )  # fmt: skip
 
-    return [
-        Step("run_sol", run_sol, checkpoint=True),
-        Step("inspect", inspect),
-        Step("charts", charts, required=False),
-    ]
+    steps = [Step("run_sol", run_sol, checkpoint=True), Step("inspect", inspect)]
+    return steps if wide else [*steps, Step("charts", charts, required=False)]
 
 
 def example_report(ctx: Ctx, state: dict[str, object]) -> str:
     steps: dict[str, dict[str, object]] = state.get("steps", {})  # type: ignore[assignment]
-    out = [f"# O-005 example trade: {state['state']}", "", f"updated {state.get('updated')}", ""]
+    task = ctx.out_dir.name
+    out = [f"# {task} example trade: {state['state']}", "", f"updated {state.get('updated')}", ""]
     out += ["| step | status | seconds |", "|---|---|---|"]
     out += [f"| {n} | {s.get('status')} | {s.get('seconds', '')} |" for n, s in steps.items()]
     inspect_md = ctx.out_dir / "inspect.md"
@@ -571,13 +572,13 @@ def example_report(ctx: Ctx, state: dict[str, object]) -> str:
         sorted((ctx.out_dir / "charts").glob("*.png")) if (ctx.out_dir / "charts").is_dir() else []
     )
     if charts:
-        out += ["", "## Charts", ""] + [f"- `reports/ops/O-005/charts/{c.name}`" for c in charts]
+        out += ["", "## Charts", ""] + [f"- `reports/ops/{task}/charts/{c.name}`" for c in charts]
     failed = [n for n, s in steps.items() if s.get("status") == "failed"]
     if failed:
         out += ["", "## Failures", ""]
         for n in failed:
             out += [f"### {n}", "", _fence(ctx.outputs.get(n, ""), 60)]
-    out += ["", "Full console log: `reports/ops/O-005/log.txt`.", ""]
+    out += ["", f"Full console log: `reports/ops/{task}/log.txt`.", ""]
     return "\n".join(out)
 
 
@@ -589,6 +590,19 @@ def cmd_example(args: argparse.Namespace, repo: Path) -> int:
         repo / "reports" / "ops" / "O-005",
         example_report,
         "O-005",
+        args.force,
+        not args.no_push,
+    )
+
+
+def cmd_example_zones(args: argparse.Namespace, repo: Path) -> int:
+    """O-006: the same example with a wider window and the zone lifecycle log."""
+    return execute(
+        example_steps(repo, wide=True),
+        repo,
+        repo / "reports" / "ops" / "O-006",
+        example_report,
+        "O-006",
         args.force,
         not args.no_push,
     )
@@ -683,6 +697,12 @@ def register(
     example.add_argument("--force", action="store_true", help="redo finished steps")
     example.add_argument("--no-push", action="store_true", help="commit but do not push")
     example.set_defaults(func=lambda a: cmd_example(a, repo_root()))
+    ezones = commands.add_parser(
+        "example-zones", help="O-006: the example again, wider window, zone lifecycle"
+    )
+    ezones.add_argument("--force", action="store_true", help="redo finished steps")
+    ezones.add_argument("--no-push", action="store_true", help="commit but do not push")
+    ezones.set_defaults(func=lambda a: cmd_example_zones(a, repo_root()))
     status = commands.add_parser("status", help="progress of a running pipeline")
     status.add_argument("task", nargs="?", default="O-001")
     status.set_defaults(func=lambda a: cmd_status(a, repo_root()))

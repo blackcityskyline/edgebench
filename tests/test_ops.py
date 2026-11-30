@@ -256,3 +256,13 @@ def test_example_pipeline_runs_and_inspects_a_window(
     assert execute(ops.example_steps(repo), repo, out, ops.example_report, "O-005", push=False) == 0
     text = (out / "REPORT.md").read_text()
     assert "## Zone touches" in text and "## Hand trade" in text
+    assert "## Zones near the window" in text
+    wide = repo / "reports" / "ops" / "O-006"
+    assert (
+        execute(
+            ops.example_steps(repo, wide=True), repo, wide, ops.example_report, "O-006", push=False
+        )
+        == 0
+    )
+    wide_text = (wide / "REPORT.md").read_text()
+    assert "# O-006 example trade" in wide_text and "## Zones near the window" in wide_text
