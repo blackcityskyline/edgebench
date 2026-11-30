@@ -244,6 +244,10 @@ def _cmd_chart(args: argparse.Namespace, repo_root: RepoRoot) -> int:
         cands = cands[cands["trigger"] == args.trigger]
     if args.side:
         cands = cands[cands["side"] == args.side.upper()]
+    if args.start:
+        cands = cands[cands["ts_decision"] >= pd.Timestamp(args.start, tz="UTC")]
+    if args.end:
+        cands = cands[cands["ts_decision"] <= pd.Timestamp(args.end, tz="UTC")]
     if cands.empty:
         raise DataError("no candidates match the filters")
     if not args.candidate and len(cands) > args.sample:
@@ -293,6 +297,8 @@ def register(sub: argparse._SubParsersAction[argparse.ArgumentParser], repo_root
     chart.add_argument("--instrument")
     chart.add_argument("--trigger")
     chart.add_argument("--side", choices=["long", "short", "LONG", "SHORT"])
+    chart.add_argument("--from", dest="start", help="only decisions after this UTC time")
+    chart.add_argument("--to", dest="end", help="only decisions before this UTC time")
     chart.add_argument("--sample", type=int, default=6, help="random candidates to draw")
     chart.add_argument("--seed", type=int, default=0)
     chart.add_argument("--blind", action="store_true", help="only what was known at the decision")

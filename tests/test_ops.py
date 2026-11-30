@@ -235,3 +235,24 @@ def test_controls_pipeline_adds_the_optimistic_bound(
     assert execute(steps, repo, out, cost_study_report_for("O-004"), "O-004", push=False) == 0
     assert (out / "cost-study-optimistic.md").exists() and (out / "cost-study.md").exists()
     assert "Zone effect vs artifact" in (out / "run-cost0.md").read_text()
+
+
+def test_example_pipeline_runs_and_inspects_a_window(
+    repo: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from edgebench import ops
+
+    shutil.copytree(ROOT / "config", repo / "config")
+    data = repo / "data"
+    monkeypatch.setenv("EDGEBENCH_DATA", str(data))
+    monkeypatch.setenv("EDGEBENCH_ROOT", str(repo))
+    write_m1(data, "dukascopy", "eurusd", make_m1(60 * 24 * 40, seed=3), "bid")
+    patched = dict(ops.EXAMPLE) | {
+        "instrument": "EURUSD", "start": "2024-02-05T00:00", "end": "2024-02-06T00:00",
+        "entry_time": "2024-02-05T00:00", "entry": "1.1", "stop": "1.09", "target": "1.12",
+    }  # fmt: skip
+    monkeypatch.setattr(ops, "EXAMPLE", patched)
+    out = repo / "reports" / "ops" / "O-005"
+    assert execute(ops.example_steps(repo), repo, out, ops.example_report, "O-005", push=False) == 0
+    text = (out / "REPORT.md").read_text()
+    assert "## Zone touches" in text and "## Hand trade" in text

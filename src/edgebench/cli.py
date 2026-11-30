@@ -10,6 +10,7 @@ from pathlib import Path
 
 from edgebench.config import ConfigError, load_all, unconfirmed_items
 from edgebench.data_cli import register as register_data
+from edgebench.inspect_cli import register as register_inspect
 from edgebench.ops import register as register_ops
 from edgebench.run_cli import register as register_run
 from edgebench.runner.loop import run_loop
@@ -90,6 +91,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     register_data(sub, repo_root)
     register_run(sub, repo_root)
+    register_inspect(sub, repo_root)
     register_ops(sub, repo_root)
     return parser
 

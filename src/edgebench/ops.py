@@ -511,6 +511,89 @@ def cmd_cost_study(args: argparse.Namespace, repo: Path) -> int:
     )
 
 
+# -- example trade (O-005) --------------------------------------------------------------------
+
+# The owner's SOLUSDT long of 2025-10-27 (chart time UTC-4): entry about 198.52, stop 198.40,
+# target 201.00. The window is in UTC.
+EXAMPLE = {
+    "instrument": "SOLUSDT", "start": "2025-10-27T13:30", "end": "2025-10-27T17:00",
+    "entry_time": "2025-10-27T14:15", "entry": "198.523", "stop": "198.400", "target": "201.0",
+}  # fmt: skip
+
+
+def example_steps(repo: Path) -> list[Step]:
+    def run_sol(ctx: Ctx) -> list[str] | None:
+        return ctx.cli(
+            "run", "--strategy", "strategy_v1", "--instruments", EXAMPLE["instrument"],
+            "--cost-mult", "1",
+        )  # fmt: skip
+
+    def need_run(ctx: Ctx) -> str | None:
+        return run_id_from(ctx.outputs.get("run_sol", ""))
+
+    def inspect(ctx: Ctx) -> list[str] | None:
+        rid = need_run(ctx)
+        if not rid:
+            return [ctx.python, "-c", "raise SystemExit('no run id from run_sol')"]
+        return ctx.cli(
+            "inspect", "--run", rid, "--instrument", EXAMPLE["instrument"],
+            "--from", EXAMPLE["start"], "--to", EXAMPLE["end"],
+            "--entry", EXAMPLE["entry"], "--stop", EXAMPLE["stop"], "--target", EXAMPLE["target"],
+            "--entry-time", EXAMPLE["entry_time"], "--out", str(ctx.out_dir / "inspect.md"),
+        )  # fmt: skip
+
+    def charts(ctx: Ctx) -> list[str] | None:
+        rid = need_run(ctx)
+        if not rid:
+            return [ctx.python, "-c", "raise SystemExit('no run id from run_sol')"]
+        return ctx.cli(
+            "chart", "--run", rid, "--instrument", EXAMPLE["instrument"],
+            "--from", EXAMPLE["start"], "--to", EXAMPLE["end"], "--sample", "12",
+            "--out", str(ctx.out_dir / "charts"),
+        )  # fmt: skip
+
+    return [
+        Step("run_sol", run_sol, checkpoint=True),
+        Step("inspect", inspect),
+        Step("charts", charts, required=False),
+    ]
+
+
+def example_report(ctx: Ctx, state: dict[str, object]) -> str:
+    steps: dict[str, dict[str, object]] = state.get("steps", {})  # type: ignore[assignment]
+    out = [f"# O-005 example trade: {state['state']}", "", f"updated {state.get('updated')}", ""]
+    out += ["| step | status | seconds |", "|---|---|---|"]
+    out += [f"| {n} | {s.get('status')} | {s.get('seconds', '')} |" for n, s in steps.items()]
+    inspect_md = ctx.out_dir / "inspect.md"
+    if inspect_md.exists():
+        out += ["", inspect_md.read_text(encoding="utf-8")]
+    charts = (
+        sorted((ctx.out_dir / "charts").glob("*.png")) if (ctx.out_dir / "charts").is_dir() else []
+    )
+    if charts:
+        out += ["", "## Charts", ""] + [f"- `reports/ops/O-005/charts/{c.name}`" for c in charts]
+    failed = [n for n, s in steps.items() if s.get("status") == "failed"]
+    if failed:
+        out += ["", "## Failures", ""]
+        for n in failed:
+            out += [f"### {n}", "", _fence(ctx.outputs.get(n, ""), 60)]
+    out += ["", "Full console log: `reports/ops/O-005/log.txt`.", ""]
+    return "\n".join(out)
+
+
+def cmd_example(args: argparse.Namespace, repo: Path) -> int:
+    """O-005: what the engine sees around the owner's example trade."""
+    return execute(
+        example_steps(repo),
+        repo,
+        repo / "reports" / "ops" / "O-005",
+        example_report,
+        "O-005",
+        args.force,
+        not args.no_push,
+    )
+
+
 def cmd_controls(args: argparse.Namespace, repo: Path) -> int:
     """O-004: controls (mirror baseline, optimistic bound) on the venue costs."""
     return execute(
@@ -594,6 +677,12 @@ def register(
     controls.add_argument("--force", action="store_true", help="redo finished steps")
     controls.add_argument("--no-push", action="store_true", help="commit but do not push")
     controls.set_defaults(func=lambda a: cmd_controls(a, repo_root()))
+    example = commands.add_parser(
+        "example", help="O-005: the engine around the owner's example trade"
+    )
+    example.add_argument("--force", action="store_true", help="redo finished steps")
+    example.add_argument("--no-push", action="store_true", help="commit but do not push")
+    example.set_defaults(func=lambda a: cmd_example(a, repo_root()))
     status = commands.add_parser("status", help="progress of a running pipeline")
     status.add_argument("task", nargs="?", default="O-001")
     status.set_defaults(func=lambda a: cmd_status(a, repo_root()))
