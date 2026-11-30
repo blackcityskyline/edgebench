@@ -1,0 +1,3 @@
+SOLUSDT: binance/SOLUSDT (dev): events 9321, candidates 8196, trades 8196
+report: <repo>/runs/054a3c0a6cde277e/report.md
+tables: <repo>/data/runs/054a3c0a6cde277e
